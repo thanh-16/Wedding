@@ -26,24 +26,24 @@ Các điểm nổi bật của InviteMe bao gồm:
 1. **Trình dựng thiệp cưới web động**: Bộ template tùy chỉnh với album ảnh, dòng thời gian câu chuyện tình yêu, bản đồ vị trí tương tác và liên kết/mã QR cá nhân hóa cho từng khách.
 2. **Động cơ RSVP tương tác**: Liên kết cá nhân chứa token an toàn cho từng khách, hỗ trợ đi kèm (+1), ghi chú ăn uống và tự động đồng bộ về dashboard của cặp đôi.
 3. **Sơ đồ bàn ăn Drag-and-Drop thông minh**: Đồng bộ với RSVP thời gian thực để cảnh báo khách chưa có chỗ hoặc bàn ăn bị quá tải.
-4. **Vận hành ngày cưới tại sảnh**: Quét mã QR tại sảnh tiệc, tra cứu bàn ăn tức thì, quản lý khách vãng lai và sổ mừng cưới điện tử qua VietQR/PayOS.
+4. **Vận hành ngày cưới tại sảnh**: Quét mã QR tại sảnh tiệc bằng App mobile React Native, tra cứu bàn ăn tức thì, quản lý khách vãng lai và sổ mừng cưới điện tử qua VietQR/PayOS.
 5. **Trợ lý nội dung AI**: Trình tạo văn bản thiệp cưới và thư cảm ơn cá nhân hóa dựa trên AI theo các tông giọng trang trọng, thân mật hoặc hài hước.
 
 ---
 
-## 2. Kiến Trúc Hệ Thống & Công Nghệ Sử Dụng
+## 2. Kiến Trúc Hệ Thống & Công Nghệ Sử Dụng (.NET 8 + React & React Native Stack)
 
 | Tầng Hệ Thống | Công Nghệ Sử Dụng | Lý Do Lựa Chọn |
 | :--- | :--- | :--- |
-| **Frontend Web Quản Trị** | Next.js 14+ (React, TypeScript, TailwindCSS, Dnd-Kit) | Server-side rendering (SSR), tốc độ tải ban đầu cực nhanh, hỗ trợ kéo thả xếp bàn ăn mượt mà. |
-| **Frontend Web Khách Mời** | Next.js (Mobile-First Web App) | Thời gian tải trang dưới 1.5s trên di động, giao diện phản hồi tốt, bundle nhẹ. |
-| **Backend API Service** | Java 21, Spring Boot 3.x | Chuẩn enterprise, tính ổn định cao, bảo mật Spring Security + JWT mạnh mẽ, RESTful API. |
-| **Cơ Sở Dữ Liệu** | PostgreSQL 16 | Đảm bảo tính toàn vẹn dữ liệu quan hệ, hỗ trợ JSONB lưu cấu hình template động. |
-| **Bộ Nhớ Đệm & Realtime** | Redis 7 | Cache token, quản lý phiên và là Pub/Sub broker cho WebSocket realtime. |
-| **Giao Tiếp Realtime** | Spring WebSocket (STOMP / SockJS) | Đồng bộ số lượng khách và sự kiện check-in tức thì giữa điện thoại lễ tân và dashboard chủ tiệc. |
-| **Tích Hợp AI** | Google Gemini API (Java SDK / REST) | Sinh tự động câu từ thiệp cưới và viết lời cảm ơn cá nhân hóa. |
-| **Cổng Thanh Toán Mừng Cưới** | VietQR / PayOS API | Sinh mã QR động chuyển tiền mừng cưới và nhận callback tự động. |
-| **DevOps & Hosting** | Docker, GitHub Actions, AWS / Vercel | Tự động hóa quy trình CI/CD, đóng gói container isolated staging. |
+| **Backend API Service** | **.NET 8 (ASP.NET Core Web API, C# 12)** | Hiệu năng xử lý cực cao, kiến trúc Clean Architecture/CQRS, tích hợp bảo mật ASP.NET Core Identity & JWT Bearer. |
+| **ORM / Data Access** | **Entity Framework Core 8 (EF Core)** | Truy vấn dữ liệu LINQ mạnh mẽ, quản lý Migration tự động, hỗ trợ JSON Column mapping cho PostgreSQL. |
+| **Frontend Web Quản Trị & Thiệp** | **React (React 18, TypeScript, TailwindCSS, Dnd-Kit)** | Tối ưu hóa UI linh hoạt, phản hồi tương tác mượt mà, hỗ trợ kéo thả xếp bàn ăn mượt mà. |
+| **Mobile App Lễ Tân & Scanner** | **React Native (Expo / iOS & Android)** | Lập trình ứng dụng di động đa nền tảng, tích hợp camera quét mã QR tốc độ cao, hỗ trợ làm việc Offline. |
+| **Cơ Sở Dữ Liệu** | **PostgreSQL 16** | Đảm bảo tính toàn vẹn dữ liệu quan hệ, hỗ trợ JSONB lưu cấu hình template động. |
+| **Bộ Nhớ Đệm & Realtime** | **Redis 7 & ASP.NET Core SignalR** | SignalR Hub truyền tin tức thì hai chiều (Bi-directional WebSockets) giữa điện thoại lễ tân và web chủ tiệc. |
+| **Tích Hợp AI** | **Google Gemini API (.NET SDK / REST)** | Sinh tự động câu từ thiệp cưới và viết lời cảm ơn cá nhân hóa. |
+| **Cổng Thanh Toán Mừng Cưới** | **VietQR / PayOS API** | Sinh mã QR động chuyển tiền mừng cưới và nhận callback tự động. |
+| **DevOps & Hosting** | **Docker, GitHub Actions, Azure / Vercel** | Tự động hóa quy trình CI/CD, đóng gói container isolated staging. |
 
 ---
 
@@ -51,11 +51,11 @@ Các điểm nổi bật của InviteMe bao gồm:
 
 | Tác Nhân (Role) | Mô Tả Vai Trò | Quyền Truy Cập & Năng Lực Cốt Lõi |
 | :--- | :--- | :--- |
-| **Cô dâu & Chú rể (Host)** | Cặp đôi sở hữu và quản lý đám cưới của mình. | Tạo trang thiệp, nhập danh sách khách, sinh link/QR cá nhân hóa, xếp sơ đồ bàn ăn, xem sổ mừng, tạo lời cảm ơn bằng AI. |
-| **Khách mời (Guest)** | Bạn bè, họ hàng, đồng nghiệp được mời. | Mở link thiệp cá nhân hóa, gửi phản hồi RSVP, xem bản đồ/lịch trình, check-in bằng mã QR tại sảnh, mừng tiền VietQR & viết lời chúc. |
-| **Lễ tân sảnh tiệc (Staff)** | Nhân viên hỗ trợ tại nhà hàng ngày cưới. | Quét mã QR Pass Ticket của khách bằng điện thoại, tra cứu số bàn ăn, đăng ký khách vãng lai (walk-in). |
-| **Quản trị viên (Admin)** | Người vận hành nền tảng InviteMe. | Quản lý tài khoản, các gói cước subscription, danh mục mẫu thiệp, kiểm duyệt nội dung và xem báo cáo analytics toàn hệ thống. |
-| **Trợ lý AI (AI Assistant)** | Module hệ thống tự động. | Tự động sinh văn bản thiệp cưới và lời cảm ơn cá nhân hóa dựa trên văn phong và mối quan hệ. |
+| **Cô dâu & Chú rể (Host)** | Cặp đôi sở hữu và quản lý đám cưới của mình. | Tạo trang thiệp trên React Web/Mobile App, nhập danh sách khách, sinh link/QR cá nhân hóa, xếp sơ đồ bàn ăn, xem sổ mừng, tạo lời cảm ơn bằng AI. |
+| **Khách mời (Guest)** | Bạn bè, họ hàng, đồng nghiệp được mời. | Mở link thiệp cá nhân hóa trên Mobile Web, gửi phản hồi RSVP, xem bản đồ/lịch trình, check-in bằng mã QR tại sảnh, mừng tiền VietQR & viết lời chúc. |
+| **Lễ tân sảnh tiệc (Staff)** | Nhân viên hỗ trợ tại nhà hàng ngày cưới. | Quét mã QR Pass Ticket của khách bằng ứng dụng di động React Native, tra cứu số bàn ăn, đăng ký khách vãng lai (walk-in). |
+| **Quản trị viên (Admin)** | Người vận hành nền tảng InviteMe. | Quản lý tài khoản, các gói cước subscription, danh mục mẫu thiệp, kiểm duyệt nội dung và xem báo cáo analytics toàn hệ thống trên React Admin Portal. |
+| **Trợ lý AI (AI Assistant)** | Module hệ thống tự động trong .NET Backend. | Tự động sinh văn bản thiệp cưới và lời cảm ơn cá nhân hóa dựa trên văn phong và mối quan hệ. |
 
 ---
 
@@ -68,22 +68,22 @@ Các điểm nổi bật của InviteMe bao gồm:
 
 ### 4.2 Phân Hệ 2: Quản Lý Khách Mời & Động Cơ Link Tokenized
 - **YCCN-2.1**: Host có thể nhập danh sách khách mời từ file Excel/CSV (Họ tên, SĐT, Email, Nhóm khách).
-- **YCCN-2.2**: Hệ thống tự động sinh đường dẫn cá nhân hóa chứa token bảo mật SHA-256 và mã QR riêng cho từng khách.
+- **YCCN-2.2**: ASP.NET Core Backend tự động sinh đường dẫn cá nhân hóa chứa token bảo mật SHA-256 và mã QR riêng cho từng khách.
 - **YCCN-2.3**: Khi mở link cá nhân, hệ thống tự động hiển thị đúng tên khách và giới hạn người đi kèm (+1).
 
 ### 4.3 Phân Hệ 3: Động Cơ RSVP & Dashboard Thống Kê Realtime
 - **YCCN-3.1**: Khách mời có thể xác nhận khả năng tham dự (Tham dự / Không tham dự / Chưa rõ), số người đi kèm và ghi chú ăn uống.
-- **YCCN-3.2**: Host theo dõi phản hồi RSVP thời gian thực với biểu đồ thống kê theo nhóm khách và tổng số mâm tiệc.
+- **YCCN-3.2**: Host theo dõi phản hồi RSVP thời gian thực với biểu đồ thống kê theo nhóm khách và tổng số mâm tiệc qua SignalR Hub.
 - **YCCN-3.3**: Tự động gửi thông báo nhắc nhở qua Zalo/SMS/Email cho những khách chưa RSVP khi gần tới hạn chót.
 
 ### 4.4 Phân Hệ 4: Trình Dựng Sơ Đồ Bàn Ăn Kéo Thả (Drag-and-Drop)
 - **YCCN-4.1**: Host có thể thiết lập mặt bằng sảnh tiệc: loại bàn (bàn tròn, bàn dài), sức chứa từng bàn, vị trí sân khấu và tên bàn.
-- **YCCN-4.2**: Giao diện kéo thả trực quan đồng bộ trực tiếp danh sách khách đã RSVP vào từng ghế ăn.
+- **YCCN-4.2**: Giao diện React Kéo thả trực quan (`dnd-kit`) đồng bộ trực tiếp danh sách khách đã RSVP vào từng ghế ăn.
 - **YCCN-4.3**: Hệ thống cảnh báo tự động khi bàn bị quá tải ghế hoặc có khách dị ứng món ăn.
 
 ### 4.5 Phân Hệ 5: Vận Hành Đón Khách Tại Sảnh & Sổ Mừng Điện Tử
 - **YCCN-5.1**: Khách nhận được vé QR Pass Ticket điện tử sau khi xác nhận tham dự.
-- **YCCN-5.2**: Lễ tân quét mã QR của khách bằng camera smartphone để hoàn tất check-in tức thì và hiển thị số bàn ăn.
+- **YCCN-5.2**: Lễ tân sử dụng ứng dụng di động React Native quét mã QR của khách để hoàn tất check-in tức thì và hiển thị số bàn ăn.
 - **YCCN-5.3**: Module sổ mừng cưới điện tử cho phép khách quét mã VietQR/PayOS chuyển tiền mừng và viết lời chúc vào sổ mừng riêng của Host.
 - **YCCN-5.4**: Tiếp nhận và xếp chỗ nhanh cho khách vãng lai hoặc khách phát sinh tại sảnh tiệc.
 
@@ -97,8 +97,8 @@ Các điểm nổi bật của InviteMe bao gồm:
 
 ### 5.1 Hiệu Năng & Khả Năng Mở Rộng
 - **NFR-1**: Trang thiệp cưới phải tải dưới `1.5 giây` trên mạng di động 3G/4G.
-- **NFR-2**: Backend phải chịu tải tới `500 concurrent users` trong giờ cao điểm check-in sảnh tiệc mà không làm giảm hiệu năng.
-- **NFR-3**: Độ trễ truyền tin nhắn WebSocket check-in từ điện thoại lễ tân về dashboard chủ tiệc `< 300ms`.
+- **NFR-2**: ASP.NET Core Backend phải chịu tải tới `500+ concurrent users` trong giờ cao điểm check-in sảnh tiệc mà không làm giảm hiệu năng.
+- **NFR-3**: Độ trễ truyền tin nhắn SignalR WebSocket check-in từ app React Native của lễ tân về dashboard chủ tiệc `< 300ms`.
 
 ### 5.2 Bảo Mật & Quyền Riêng Tư
 - **NFR-4**: Toàn bộ giao tiếp HTTP phải thực thi mã hóa TLS 1.3 (HTTPS).

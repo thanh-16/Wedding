@@ -2,6 +2,7 @@
 
 > **Tên thương mại**: InviteMe Enterprise Platform  
 > **Phiên bản**: 2.5.0-Enterprise  
+> **Bộ công nghệ**: **.NET 8 Enterprise Microservices (C#), React (Web), React Native (Mobile App), SignalR, EF Core**  
 > **Phạm vi**: Hệ thống SaaS Thương mại hóa Đa đám cưới & Đa sự kiện (Multi-Tenant & Multi-Event Ecosystem)  
 > **Trạng thái**: Hoàn thiện / Tài liệu Mở rộng Quy mô Chuyên sâu  
 
@@ -9,7 +10,7 @@
 
 ## 1. Tổng Quan Phạm Vi Hệ Thống Scaled-Up (Enterprise Scope Overview)
 
-Phiên bản Mở rộng (Scaled-Up Version) nâng cấp InviteMe từ một ứng dụng quản lý đám cưới đơn lẻ thành một **Hệ sinh thái Quản trị Tiệc cưới Thông minh Đa sự kiện & Đa thuê bao (Multi-Tenant Enterprise SaaS)**. Hệ thống mở rộng quy mô hỗ trợ các tiệc cưới quy mô lớn (> 2.000 khách), tích hợp trí tuệ nhân tạo thị giác (Computer Vision AI Photobooth), tự động hóa xếp bàn theo giải thuật tối ưu ràng buộc, gửi tin nhắn đa kênh (Zalo ZNS / WhatsApp) và quản lý tài chính cho Wedding Planner & Nhà hàng.
+Phiên bản Mở rộng (Scaled-Up Version) nâng cấp InviteMe từ một ứng dụng quản lý đám cưới đơn lẻ thành một **Hệ sinh thái Quản trị Tiệc cưới Thông minh Đa sự kiện & Đa thuê bao (Multi-Tenant Enterprise SaaS)**. Hệ thống mở rộng quy mô hỗ trợ các tiệc cưới quy mô lớn (> 2.000 khách), tích hợp ứng dụng di động React Native cho lễ tân, trí tuệ nhân tạo thị giác (Computer Vision AI Photobooth), tự động hóa xếp bàn .NET AI Solver, gửi tin nhắn đa kênh (Zalo ZNS / WhatsApp) và quản lý tài chính cho Wedding Planner & Nhà hàng.
 
 ---
 
@@ -19,26 +20,26 @@ Phiên bản Mở rộng (Scaled-Up Version) nâng cấp InviteMe từ một ứ
 mindmap
   root((Tác nhân Enterprise))
     Tác nhân Con người
-      ACT-01: Couple Host (Chủ tiệc)
+      ACT-01: Couple Host (Chủ tiệc - React Web/Mobile)
       ACT-02: Wedding Guest (Khách mời VIP/Quốc tế)
-      ACT-03: Reception Staff (Lễ tân tiệc)
-      ACT-04: Wedding Planner (Điều phối viên tiệc)
+      ACT-03: Reception Staff (Lễ tân tiệc - App React Native)
+      ACT-04: Wedding Planner (Điều phối viên tiệc - React Console)
       ACT-05: Vendor Partner (Nhà hàng/Nhiếp ảnh/Decor)
       ACT-06: Platform Super Admin (Quản trị viên SaaS)
     Tác nhân Hệ thống & AI
-      ACT-07: AI & Vision Assistant (Gemini & Face AI)
+      ACT-07: AI & Vision Assistant (Gemini & Face AI .NET)
       ACT-08: Notification Bot Gateway (Zalo ZNS / WhatsApp)
 ```
 
 | Mã Actor | Tên Actor | Loại Actor | Vai Trò & Quyền Hạn Trong Hệ Thống Enterprise |
 | :--- | :--- | :--- | :--- |
-| **ACT-01** | **Couple (Host)** | Primary (Human) | Chủ đám cưới: Quản lý chuỗi đa sự kiện, phê duyệt sơ đồ bàn ăn AI, xem sổ thu chi tài chính & album ảnh AI. |
+| **ACT-01** | **Couple (Host)** | Primary (Human) | Chủ đám cưới: Quản lý chuỗi đa sự kiện trên React Web, phê duyệt sơ đồ bàn ăn AI, xem sổ thu chi tài chính & album ảnh AI. |
 | **ACT-02** | **Wedding Guest** | Primary (Human) | Khách mời (VIP/Quốc tế): Nhận thiệp đa ngôn ngữ, RSVP chuỗi sự kiện con, đăng ký ảnh Selfie AI, mừng tiền đa tiền tệ (VietQR/Stripe). |
-| **ACT-03** | **Reception Staff** | Primary (Human) | Lễ tân sảnh tiệc: Sử dụng PWA Scanner Offline để quét mã QR check-in, tra cứu bàn ăn, in thẻ tên khách tại chỗ. |
-| **ACT-04** | **Wedding Planner** | Primary (Human) | Đơn vị tổ chức tiệc chuyên nghiệp: Quản lý nhiều đám cưới cùng lúc, phân bổ ngân sách, giám sát lịch trình tiến độ. |
+| **ACT-03** | **Reception Staff** | Primary (Human) | Lễ tân sảnh tiệc: Sử dụng **Ứng dụng di động React Native Scanner App** (Offline mode) để quét mã QR check-in, tra cứu bàn ăn, in thẻ tên khách tại chỗ. |
+| **ACT-04** | **Wedding Planner** | Primary (Human) | Đơn vị tổ chức tiệc chuyên nghiệp: Quản lý nhiều đám cưới cùng lúc trên React Dashboard, phân bổ ngân sách, giám sát lịch trình tiến độ. |
 | **ACT-05** | **Vendor Partner** | External (Human) | Đối tác dịch vụ (Nhà hàng/Catering/Decor): Xem báo cáo số lượng mâm tiệc thực tế, món ăn kiêng/chay thời gian thực. |
-| **ACT-06** | **Platform Super Admin** | Primary (Human) | Quản trị viên SaaS: Quản lý các gói thuê bao doanh nghiệp (Tenants), cấu hình cổng API Zalo/VietQR/AI. |
-| **ACT-07** | **AI & Vision Assistant** | Secondary (System) | Trợ lý AI & Thị giác máy tính: Tự động sắp xếp bàn ăn (Seating Solver), nhận diện khuôn mặt khách trong Photobooth & tạo thư cảm ơn. |
+| **ACT-06** | **Platform Super Admin** | Primary (Human) | Quản trị viên SaaS: Quản lý các gói thuê bao doanh nghiệp (Tenants), cấu hình cổng API Zalo/VietQR/AI trên React Admin Portal. |
+| **ACT-07** | **AI & Vision Assistant** | Secondary (System) | Trợ lý AI & Thị giác máy tính tích hợp trong .NET Service: Tự động sắp xếp bàn ăn (Seating Solver), nhận diện khuôn mặt khách trong Photobooth & tạo thư cảm ơn. |
 | **ACT-08** | **Notification Bot Gateway** | External (System) | Cổng thông báo tự động: Đẩy tin nhắn thiệp cưới, mã QR Pass Ticket và nhắc nhở RSVP qua Zalo ZNS, WhatsApp, SMS OTP. |
 
 ---
@@ -50,16 +51,16 @@ flowchart LR
     subgraph Actors["Danh Mục 8 Tác Nhân Enterprise"]
         ACT1["ACT-01: Couple (Host)"]
         ACT2["ACT-02: Wedding Guest"]
-        ACT3["ACT-03: Reception Staff"]
+        ACT3["ACT-03: Reception Staff (React Native)"]
         ACT4["ACT-04: Wedding Planner"]
         ACT5["ACT-05: Vendor Partner"]
         ACT6["ACT-06: Super Admin"]
-        ACT7["ACT-07: AI & Vision Assistant"]
+        ACT7["ACT-07: AI & Vision Assistant (.NET)"]
         ACT8["ACT-08: Notification Bot"]
     end
 
-    subgraph Enterprise_Boundary["InviteMe Enterprise System Boundary"]
-        subgraph Mod1["Phân Hệ 1: Thiệp & Đa Sự Kiện"]
+    subgraph Enterprise_Boundary["InviteMe Enterprise System Boundary (.NET 8 & React)"]
+        subgraph Mod1["Phân Hệ 1: Thiệp & Đa Sự Kiện (React Web)"]
             UC01["UC-01: Quản Lý Chuỗi Đa Sự Kiện (Sub-Events)"]
             UC02["UC-02: Thiết Kế Thiệp Đa Ngôn Ngữ (Multi-Lang)"]
             UC03["UC-03: Phân Quyền Thiệp Cá Nhân Theo Nhóm VIP"]
@@ -72,16 +73,16 @@ flowchart LR
             UC07["UC-07: Tự Động Nhắc RSVP Qua SMS OTP / Zalo"]
         end
 
-        subgraph Mod3["Phân Hệ 3: AI Auto-Seating Optimizer"]
+        subgraph Mod3["Phân Hệ 3: AI Auto-Seating Optimizer (.NET Service)"]
             UC08["UC-08: Thiết Lập Ràng Buộc Xếp Bàn (Constraints)"]
             UC09["UC-09: Chạy Giải Thuật AI Tự Động Gợi Ý Ghế"]
-            UC10["UC-10: Điều Chỉnh Sơ Đồ Bàn Drag-and-Drop"]
+            UC10["UC-10: Điều Chỉnh Sơ Đồ Bàn Drag-and-Drop (dnd-kit)"]
         end
 
-        subgraph Mod4["Phân Hệ 4: PWA Offline Check-In & Live Wall"]
-            UC11["UC-11: Quét Mã QR Check-in PWA Offline"]
+        subgraph Mod4["Phân Hệ 4: React Native Offline Check-In & Live Wall"]
+            UC11["UC-11: Quét Mã QR Check-in App React Native Offline"]
             UC12["UC-12: In Thẻ Tên & Vé Bàn Tại Sảnh (Thermal Print)"]
-            UC13["UC-13: Trình Chiếu Màn Hình Live Photo Wall"]
+            UC13["UC-13: Trình Chiếu Màn Hình Live Photo Wall SignalR"]
             UC14["UC-14: Tiếp Nhận & Phân Bàn Khách Vãng Lai VIP"]
         end
 
@@ -91,17 +92,17 @@ flowchart LR
             UC17["UC-17: Gợi Ý Thư Cảm Ơn AI Đa Ngôn Ngữ"]
         end
 
-        subgraph Mod6["Phân Hệ 6: Tài Chính & Quản Lý Đối Tác"]
+        subgraph Mod6["Phân Hệ 6: Tài Chính & Quản Lý Đối Tác (.NET Core)"]
             UC18["UC-18: Quản Lý Sổ Thu Tiền Mừng (VietQR/Stripe)"]
             UC19["UC-19: Lập Sổ Chi Phí Đám Cưới & Hợp Đồng"]
             UC20["UC-20: Cung Cấp Dashboard Thực Đơn Cho Nhà Hàng"]
             UC21["UC-21: Đồng Bộ Tiến Đồ Cho Wedding Planner"]
         end
 
-        subgraph Mod7["Phân Hệ 7: SaaS Admin & Hạ Tầng"]
+        subgraph Mod7["Phân Hệ 7: SaaS Admin & Hạ Tầng (.NET Microservices)"]
             UC22["UC-22: Quản Lý Gói Dịch Vụ SaaS Multi-Tenant"]
             UC23["UC-23: Quản Lý API Keys (Zalo, VietQR, AI)"]
-            UC24["UC-24: Giám Sát Tải Hệ Thống Realtime (Kafka)"]
+            UC24["UC-24: Giám Sát Tải Hệ Thống Realtime (RabbitMQ/Kafka)"]
             UC25["UC-25: Quản Lý Quyền Riêng Tư & Xóa Dữ Liệu AI"]
         end
     end
@@ -156,7 +157,7 @@ flowchart LR
 | **UC-08** | Thiết Lập Ràng Buộc Xếp Bàn | **Chính** | | | **Chính** | | | | |
 | **UC-09** | Chạy Giải Thuật AI Gợi Ý Ghế | Phụ | | | Phụ | | | **Chính** | |
 | **UC-10** | Điều Chỉnh Sơ Đồ Bàn Drag-and-Drop | **Chính** | | | Phụ | | | | |
-| **UC-11** | Quét QR Check-in PWA Offline | | Phụ | **Chính** | | | | | |
+| **UC-11** | Quét QR Check-in React Native Offline | | Phụ | **Chính** | | | | | |
 | **UC-12** | In Thẻ Tên & Vé Bàn Tại Sảnh | | Phụ | **Chính** | | | | | |
 | **UC-13** | Trình Chiếu Live Photo Wall | Phụ | Phụ | Phụ | | | | **Hỗ trợ** | |
 | **UC-14** | Phân Bàn Khách Vãng Lai VIP | | Phụ | **Chính** | | | | | |
@@ -169,7 +170,7 @@ flowchart LR
 | **UC-21** | Đồng Bộ Tiến Độ Cho Planner | | | | **Chính** | | | | |
 | **UC-22** | Quản Lý Gói Dịch Vụ SaaS Multi-Tenant | | | | | | **Chính** | | |
 | **UC-23** | Quản Lý API Keys Zalo/VietQR/AI | | | | | | **Chính** | | |
-| **UC-24** | Giám Sát Tải Realtime Kafka | | | | | | **Chính** | | |
+| **UC-24** | Giám Sát Tải Realtime RabbitMQ | | | | | | **Chính** | | |
 | **UC-25** | Quản Lý Riêng Tư & Xóa Dữ Liệu AI | | Phụ | | | | **Chính** | | |
 
 ---
@@ -182,16 +183,16 @@ flowchart LR
 - **Luồng sự kiện**:
   1. Host/Planner thiết lập các quy tắc ràng buộc (Constraints): "Họ Ngoại ngồi bàn 1-4", "Bạn đại học ngồi cùng bàn", "Khách VIP ưu tiên sát sân khấu", "Khách ăn chay nhóm chung 1 bàn".
   2. Kích hoạt nút "AI Generate Seating Plan".
-  3. Microservice `Seating-AI-Service` chạy giải thuật CSP / Graph Clustering phân bổ ghế cho 1.000+ khách trong `< 3 giây`.
-  4. Trả về sơ đồ gợi ý kèm chỉ số tối ưu (Optimization Score %). Host chỉ cần tinh chỉnh nhẹ.
+  3. Microservice `.NET Seating-AI-Service` chạy giải thuật CSP / Graph Clustering phân bổ ghế cho 1.000+ khách trong `< 3 giây`.
+  4. Trả về sơ đồ gợi ý kèm chỉ số tối ưu (Optimization Score %). Host chỉ cần tinh chỉnh nhẹ trên React Web Console.
 
-### UC-11: Quét Mã QR Check-in PWA Offline (Offline-First PWA QR Scanner)
+### UC-11: Quét Mã QR Check-in App React Native Offline (Offline-First React Native Scanner)
 - **Tác nhân chính**: ACT-03 (Reception Staff)
 - **Luồng sự kiện**:
-  1. PWA Scanner tự động lưu trữ danh sách khách mã hóa vào Local IndexedDB trước giờ tiệc.
-  2. Khi sảnh tiệc bị mất Wi-Fi/4G, Lễ tân vẫn quét mã QR bình thường.
-  3. PWA đối soát trực tiếp trên IndexedDB local và hiển thị bàn ăn trong `< 100ms`.
-  4. Khi có lại mạng, PWA tự động đồng bộ (Background Sync) bản ghi check-in về server và Kafka event stream.
+  1. App di động React Native tự động mã hóa và lưu trữ danh sách khách vào bộ nhớ SQLite local trước giờ tiệc.
+  2. Khi sảnh tiệc bị mất Wi-Fi/4G, Lễ tân vẫn quét mã QR bằng camera smartphone bình thường trên App React Native.
+  3. App React Native đối soát trực tiếp trên SQLite local và hiển thị bàn ăn trong `< 100ms`.
+  4. Khi có lại mạng, App tự động đồng bộ (Background Sync) bản ghi check-in về .NET Web API server và SignalR Hub.
 
 ### UC-15: Quét & Tag AI Khuôn Mặt Khách Vào Album (AI Photobooth Face Tagging)
 - **Tác nhân chính**: ACT-07 (AI & Vision Assistant)

@@ -1,40 +1,40 @@
 # InviteMe – Kiến Trúc Hệ Thống & Biểu Đồ UML (System Architecture & Diagrams)
 
-Tài liệu này chứa toàn bộ các biểu đồ trực quan và sơ đồ kỹ thuật cho nền tảng **InviteMe (Thiệp cưới điện tử & Quản lý khách mời)**, được thiết kế chuẩn mực theo tiêu chuẩn Mermaid.
+Tài liệu này chứa toàn bộ các biểu đồ trực quan và sơ đồ kỹ thuật cho nền tảng **InviteMe (Thiệp cưới điện tử & Quản lý khách mời)**, được thiết kế theo chuẩn bộ công nghệ cốt lõi **.NET 8 (C#) Backend Core, React Frontend Web và React Native Mobile App**.
 
 ---
 
 ## 1. Sơ Đồ Kiến Trúc Hệ Thống Tổng Quan (Overall System Architecture)
 
-Sơ đồ thể hiện sự phân tách giữa ứng dụng Client Web/Mobile, Server Next.js Frontend, Spring Boot REST API Core, PostgreSQL, Redis và các dịch vụ tích hợp bên ngoài (Gemini AI, VietQR, WebSocket).
+Sơ đồ thể hiện sự phân tách giữa ứng dụng React Web Client, App Mobile React Native, Server ASP.NET Core Web API, PostgreSQL, Redis và các dịch vụ tích hợp bên ngoài (Gemini AI, VietQR, SignalR Hub).
 
 ```mermaid
 flowchart TB
-    subgraph Clients["Tầng Client (Web & Mobile App)"]
-        GuestApp["Trình duyệt Mobile Khách Mời\n(Trang thiệp RSVP Next.js Phản hồi)"]
-        HostConsole["Console Quản Trị Cặp Đôi\n(Next.js + Dnd-Kit Xếp Bàn)"]
-        StaffScanner["App Lễ Tân Sảnh Tiệc\n(PWA Quét Mã QR Smartphone)"]
-        AdminPortal["Portal Quản Trị Hệ Thống\n(Next.js Admin Management)"]
+    subgraph Clients["Tầng Client (React Web & React Native App)"]
+        GuestApp["Trình duyệt Mobile Khách Mời\n(Trang thiệp RSVP React Web App)"]
+        HostConsole["Console Quản Trị Cặp Đôi\n(React Web + Dnd-Kit Xếp Bàn)"]
+        StaffScanner["App Lễ Tân Sảnh Tiệc\n(React Native Scanner App)"]
+        AdminPortal["Portal Quản Trị Hệ Thống\n(React Web Admin Dashboard)"]
     end
 
     subgraph CDN_Gateway["Tầng Mạng & Edge Gateway"]
-        VercelEdge["Vercel CDN / Edge Network"]
+        VercelEdge["Vercel / Cloudflare Edge CDN"]
         NginxGateway["Nginx Reverse Proxy / Load Balancer\n(Rate Limiting & SSL Termination)"]
     end
 
-    subgraph ApplicationTier["Tầng Backend Application (Spring Boot 3.x Core)"]
-        AuthService["Auth & Token Service\n(Spring Security + JWT / Tokenized Links)"]
-        InvitationService["Invitation & Template Service\n(Quản lý Mẫu Thiệp & Customization)"]
+    subgraph ApplicationTier["Tầng Backend Application (.NET 8 Web API Core)"]
+        AuthService["Auth & Token Service\n(ASP.NET Core Identity + JWT / Tokenized Links)"]
+        InvitationService["Invitation & Template Service\n(EF Core Template Engine & Customization)"]
         RSVPService["RSVP & Headcount Engine\n(Đồng bộ Phản hồi & Người đi kèm)"]
         SeatingService["Seating Manager Service\n(Logic Sơ đồ & Gán Ghế Bàn Ăn)"]
-        CheckInService["Day-Of Check-In Service\n(Quét QR & WebSocket Publisher)"]
-        AIService["AI Wording Assistant Service\n(Gemini API Prompt Adapter)"]
+        CheckInService["Day-Of Check-In Service\n(Quét QR & SignalR Realtime Hub)"]
+        AIService["AI Wording Assistant Service\n(Gemini API .NET Adapter)"]
         GiftService["Gift Book Service\n(VietQR Dynamic Payload Generator)"]
     end
 
     subgraph DataStorage["Tầng Dữ Liệu & Bộ Nhớ Đệm"]
-        PostgresDB[("PostgreSQL 16\nCơ Sở Dữ Liệu Quan Hệ Chính")]
-        RedisCache[("Redis Cache & Pub/Sub\nSession & Broker Realtime")]
+        PostgresDB[("PostgreSQL 16\nCơ Sở Dữ Liệu Quan Hệ (EF Core)")]
+        RedisCache[("Redis Cache & SignalR Backplane\nSession & Broker Realtime")]
     end
 
     subgraph ExternalServices["Dịch Vụ Tích Hợp Bên Ngoài"]
@@ -59,8 +59,8 @@ flowchart TB
 
     AuthService --> RedisCache
     RSVPService --> RedisCache
-    CheckInService -. "WebSocket STOMP" .-> HostConsole
-    CheckInService -. "WebSocket STOMP" .-> StaffScanner
+    CheckInService -. "ASP.NET Core SignalR" .-> HostConsole
+    CheckInService -. "ASP.NET Core SignalR" .-> StaffScanner
 
     InvitationService --> PostgresDB
     RSVPService --> PostgresDB
@@ -77,7 +77,7 @@ flowchart TB
 
 ## 2. Sơ Đồ Tổng Quan Use Case Hệ Thống (System Use Case Diagram)
 
-Sơ đồ Use Case định nghĩa mối tương tác giữa các Tác nhân (**Couple Host**, **Wedding Guest**, **Reception Staff**, **Administrator**, **AI Assistant**) và ranh giới phân hệ chức năng.
+Sơ đồ Use Case định nghĩa mối tương tác giữa các Tác nhân (**Couple Host**, **Wedding Guest**, **Reception Staff**, **Administrator**, **AI Assistant**) và ranh giới phân hệ chức năng trong ứng dụng React Web & React Native.
 
 ```mermaid
 flowchart LR
@@ -90,11 +90,11 @@ flowchart LR
     end
 
     subgraph InviteMe_System["Ranh Giới Hệ Thống InviteMe"]
-        UC1["Tùy Biến Thiệp Cưới"]
+        UC1["Tùy Biến Thiệp Cưới (React Web)"]
         UC2["Quản Lý Danh Sách Khách"]
         UC3["Sinh Link Token & Mã QR"]
-        UC4["Theo Dõi Dashboard RSVP"]
-        UC5["Xếp Bàn Kéo Thả"]
+        UC4["Theo Dõi Dashboard RSVP Realtime"]
+        UC5["Xếp Bàn Kéo Thả (Dnd-Kit)"]
         UC6["Quản Lý Sổ Mừng Cưới"]
 
         UC7["Mở Thiệp Cá Nhân Hóa"]
@@ -102,7 +102,7 @@ flowchart LR
         UC9["Gửi Tiền Mừng VietQR"]
         UC10["Viết Lời Chúc Điện Tử"]
 
-        UC11["Quét Mã QR Check-in"]
+        UC11["Quét Mã QR Check-in (React Native)"]
         UC12["Tra Cứu Số Bàn Ăn"]
         UC13["Xếp Khách Vãng Lai"]
 
@@ -142,27 +142,27 @@ flowchart LR
 
 ## 3. Biểu Đồ Trình Tự 1: Quyết Định RSVP & Xác Thực Tokenized Link (Sequence Diagram)
 
-Trình tự thể hiện quá trình khách mời click vào liên kết cá nhân hóa, xác thực mã Token an toàn, submit dữ liệu RSVP và tự động phát tín hiệu WebSocket cập nhật tức thì lên Dashboard chủ tiệc.
+Trình tự thể hiện quá trình khách mời click vào liên kết cá nhân hóa, xác thực mã Token an toàn trong ASP.NET Core Backend, submit dữ liệu RSVP và tự động phát tín hiệu SignalR Hub cập nhật tức thì lên Dashboard chủ tiệc.
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Guest as Khách Mời Đám Cưới
-    participant Frontend as Next.js Web Khách
+    participant Frontend as React Web App
     participant Gateway as Nginx Gateway
-    participant Backend as Spring Boot API
+    participant Backend as ASP.NET Core Web API
     participant TokenSvc as Token Engine
     participant Cache as Redis Cache
-    participant DB as PostgreSQL DB
-    participant HostUI as Live Dashboard Chủ Tiệc
+    participant DB as PostgreSQL DB (EF Core)
+    participant HostUI as Live Dashboard React
 
     Guest->>Frontend: Click link cá nhân hóa / Quét QR\n(?token=sha256_token_xyz)
     Frontend->>Gateway: GET /api/v1/invitations/view?token=sha256_token_xyz
     Gateway->>Backend: Chuyển tiếp Request
     Backend->>TokenSvc: Xác thực độ an toàn Token & Hạn chót
-    TokenSvc->>Cache: Kiểm tra session khách trong Cache
+    TokenSvc->>Cache: Kiểm tra session khách trong Redis Cache
     alt Cache Miss (Chưa có trong Cache)
-        TokenSvc->>DB: Truy vấn khách theo Token UUID
+        TokenSvc->>DB: EF Core Query Guest by Token UUID
         DB-->>TokenSvc: Trả về thông tin khách & metadata tiệc
         TokenSvc->>Cache: Cache dữ liệu khách (TTL 1 giờ)
     end
@@ -171,50 +171,50 @@ sequenceDiagram
 
     Guest->>Frontend: Điền RSVP (Tham dự=CÓ, +1 Người đi kèm, Note="Ăn chay")
     Frontend->>Backend: POST /api/v1/rsvp/submit
-    Backend->>DB: Lưu trạng thái RSVP & Số người đi kèm
+    Backend->>DB: EF Core Save RSVP Status & Companion Count
     Backend->>Cache: Cập nhật biến đếm thống kê tiệc
-    Backend->>HostUI: Bắn WebSocket (EVENT_RSVP_UPDATED)
+    Backend->>HostUI: SignalR Hub Broadcast (EVENT_RSVP_UPDATED)
     Backend-->>Frontend: 200 OK + Vé QR Pass Ticket Check-in
     Frontend-->>Guest: Hiển thị vé QR Pass Ticket & Tên bàn ăn
 ```
 
 ---
 
-## 4. Biểu Đồ Trình Tự 2: Quét Mã QR Check-in Đón Khách Tại Sảnh Tiệc (Sequence Diagram)
+## 4. Biểu Đồ Trình Tự 2: Quét Mã QR Check-in Đón Khách Bằng App React Native (Sequence Diagram)
 
-Trình tự minh họa quy trình đón khách ngày cưới tại sảnh nhà hàng, nhân viên lễ tân quét QR và hệ thống phát dữ liệu realtime đồng bộ tức thì lên tất cả màn hình thiết bị qua WebSocket.
+Trình tự minh họa quy trình đón khách ngày cưới tại sảnh nhà hàng, nhân viên lễ tân dùng ứng dụng di động React Native quét mã QR và hệ thống SignalR Hub đồng bộ dữ liệu realtime tức thì lên tất cả màn hình.
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Guest as Khách Tới Sảnh Tiệc
     actor Staff as Nhân Viên Lễ Tân
-    participant ScannerApp as App Scanner PWA
-    participant Backend as Spring Boot API
-    participant WebSocket as SockJS / STOMP Broker
-    participant DB as PostgreSQL DB
-    participant Dashboard as Dashboard Cặp Đôi
+    participant ScannerApp as App React Native Mobile
+    participant Backend as ASP.NET Core Web API
+    participant SignalR as SignalR Realtime Hub
+    participant DB as PostgreSQL DB (EF Core)
+    participant Dashboard as React Web Dashboard Cặp Đôi
 
     Guest->>Staff: Xuất trình vé QR Pass Ticket
-    Staff->>ScannerApp: Đưa camera quét mã QR
+    Staff->>ScannerApp: Đưa camera React Native quét mã QR
     ScannerApp->>Backend: POST /api/v1/checkin/scan { qrData: "TICKET-9921-X" }
-    Backend->>DB: Truy vấn thông tin khách & bàn ăn theo Ticket ID
+    Backend->>DB: EF Core Truy vấn thông tin khách & bàn ăn
     
     alt Khách hợp lệ & Đã RSVP
         Backend->>DB: UPDATE guest_checkin SET status='CHECKED_IN', checkin_time=NOW()
         DB-->>Backend: Bản ghi Check-in thành công
-        Backend->>WebSocket: Bắn message vào topic /topic/event/{id}/checkin
-        WebSocket-->>Dashboard: Realtime Push (Khách vừa tới sảnh, Bàn 5)
-        WebSocket-->>ScannerApp: Check-in thành công + Hiển thị: "Bàn 5 - Bạn Cấp 3"
-        ScannerApp-->>Staff: Màn hình xanh lá cây xác nhận
+        Backend->>SignalR: Broadcast message to SignalR Group /event/{id}/checkin
+        SignalR-->>Dashboard: Realtime Push (Khách vừa tới sảnh, Bàn 5)
+        SignalR-->>ScannerApp: Check-in thành công + Hiển thị: "Bàn 5 - Bạn Cấp 3"
+        ScannerApp-->>Staff: Màn hình xanh lá cây xác nhận trên mobile
         Staff-->>Guest: Chào mừng khách & Hướng dẫn di chuyển tới Bàn 5
     else Khách vãng lai / Chưa có tên trong sơ đồ
         Backend-->>ScannerApp: 404 Khách chưa gán bàn / Khách vãng lai
         ScannerApp-->>Staff: Hiển thị form thêm khách vãng lai
         Staff->>ScannerApp: Nhập Họ tên khách vãng lai & Chọn bàn trống
         ScannerApp->>Backend: POST /api/v1/checkin/walkin
-        Backend->>DB: Tạo bản ghi khách vãng lai mới
-        Backend->>WebSocket: Phát sự kiện khách vãng lai tới Dashboard
+        Backend->>DB: EF Core Tạo bản ghi khách vãng lai mới
+        Backend->>SignalR: Phát sự kiện khách vãng lai tới Dashboard React
     end
 ```
 
@@ -222,7 +222,7 @@ sequenceDiagram
 
 ## 5. Sơ Đồ Thực Thể Quan Hệ Cơ Sở Dữ Liệu (ERD - Entity Relationship Diagram)
 
-Cấu trúc Schema cơ sở dữ liệu PostgreSQL được thiết kế tối ưu hóa quan hệ khóa chính, khóa ngoại, kiểu dữ liệu enum và tài liệu JSONB động.
+Cấu trúc Schema cơ sở dữ liệu PostgreSQL được ánh xạ bởi Entity Framework Core (EF Core) với các Entity C# chuẩn mực.
 
 ```mermaid
 erDiagram
@@ -307,7 +307,7 @@ erDiagram
 
 ```mermaid
 stateDiagram-v2
-    [*] --> DaMoi: Chủ tiệc nhập danh sách & sinh link token
+    [*] --> DaMoi: Chủ tiệc nhập danh sách & sinh link token (.NET)
     
     DaMoi --> RSVP_ThamDu: Khách xác nhận RSVP (CÓ)
     DaMoi --> RSVP_TuChoi: Khách xác nhận RSVP (KHÔNG)
@@ -316,10 +316,10 @@ stateDiagram-v2
     ChoPhanHoi --> RSVP_ThamDu: Cập nhật thủ công / Nhắc nhở
     ChoPhanHoi --> RSVP_TuChoi: Đánh dấu không tham dự
 
-    RSVP_ThamDu --> DaXepBan: Chủ tiệc kéo thả xếp vị trí bàn ăn
-    DaXepBan --> DaCheckIn: Lễ tân quét mã QR tại sảnh tiệc ngày cưới
+    RSVP_ThamDu --> DaXepBan: Chủ tiệc kéo thả xếp vị trí bàn ăn (React Web)
+    DaXepBan --> DaCheckIn: Lễ tân quét mã QR bằng App React Native
     
     RSVP_TuChoi --> [*]
-    DaCheckIn --> HoanTat: Kết thúc tiệc cưới, AI gửi thư cảm ơn
+    DaCheckIn --> HoanTat: Kết thúc tiệc cưới, AI Gemini gửi thư cảm ơn
     HoanTat --> [*]
 ```
