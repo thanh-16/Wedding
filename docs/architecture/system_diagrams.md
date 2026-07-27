@@ -59,8 +59,8 @@ flowchart TB
 
     AuthService --> RedisCache
     RSVPService --> RedisCache
-    CheckInService -- WebSocket STOMP -- HostConsole
-    CheckInService -- WebSocket STOMP -- StaffScanner
+    CheckInService -. "WebSocket STOMP" .-> HostConsole
+    CheckInService -. "WebSocket STOMP" .-> StaffScanner
 
     InvitationService --> PostgresDB
     RSVPService --> PostgresDB
@@ -131,8 +131,8 @@ flowchart LR
 
     AI --> UC14
     AI --> UC15
-    Host -. Uses .-> UC14
-    Host -. Uses .-> UC15
+    Host -. "Uses" .-> UC14
+    Host -. "Uses" .-> UC15
 
     Admin --> UC16
     Admin --> UC17
