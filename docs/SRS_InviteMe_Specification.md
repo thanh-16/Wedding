@@ -1,117 +1,110 @@
-# InviteMe – Digital Wedding Invitation and Guest Management Platform
-## Software Requirements Specification (SRS) & System Overview
+# InviteMe – Nền Tảng Thiệp Cưới Điện Tử & Quản Lý Khách Mời Đám Cưới
+## Đặc Tả Yêu Cầu Phần Mềm (Software Requirements Specification - SRS) & Tổng Quan Hệ Thống
 
-> **Project Name**: InviteMe (Digital Wedding Invitation and Guest Management Platform)  
-> **Abbreviation**: IVM  
-> **Supervisor**: Ms. Lê Thị Quỳnh Chi  
-> **Document Version**: 1.0.0  
-> **Target Release**: Q3/2026  
-
----
-
-## 1. Executive Summary & Problem Statement
-
-### 1.1 Context & Background
-In Vietnam, traditional wedding invitations are increasingly supplemented or replaced by digital invitations sent over instant messaging applications (Zalo, Messenger, Telegram). However, existing solutions rely heavily on static images, PDF files, or generic web forms. These solutions present major operational challenges for modern couples and their families:
-- **Unstructured RSVP Tracking**: Guest responses are scattered across chat messages, making manual consolidation error-prone and chaotic.
-- **Inaccurate Banquet Headcount**: Venue booking requires precise headcount. Guesswork leads to costly overbooking (paying for empty tables) or underbooking (insufficient food/seating).
-- **Static Seating Charts**: Seating arrangements managed on spreadsheets or paper notebooks quickly break down when guests alter attendance at the last minute.
-- **Loss of Gifts & Wishes**: Cash envelopes and physical paper guestbooks are easily lost, misplaced, or difficult to keep track of post-wedding.
-
-### 1.2 Proposed Solution (InviteMe)
-**InviteMe** is a centralized, mobile-first SaaS platform designed to transform wedding guest management through automation, real-time analytics, dynamic seating, interactive day-of venue check-in, and AI-assisted personalized communication.
-
-Key highlights of InviteMe include:
-1. **Dynamic Web Invitation Builder**: Customizable templates with photo galleries, love story timelines, interactive location maps, and personal guest URLs/QR codes.
-2. **Interactive RSVP Engine**: Unique tokenized links per guest with companion count, dietary preferences, and automatic sync to the host dashboard.
-3. **Smart Drag-and-Drop Seating Chart**: Synced with real-time RSVPs to flag unassigned guests or overloaded tables.
-4. **Day-of Reception Operations**: QR code scanning at venue entry, instant table lookup, walk-in management, and digital gift book with VietQR/PayOS integration.
-5. **AI Content Assistant**: LLM-driven wording generator for invitations and custom thank-you messages tuned by formal, warm, or humorous family tones.
+> **Tên dự án**: InviteMe (Nền tảng thiệp cưới điện tử & Quản lý khách mời đám cưới)  
+> **Tên viết tắt**: IVM  
+> **Mã số đề tài**: FA26SE080  
+> **Giảng viên hướng dẫn**: Ms. Lê Thị Quỳnh Chi (`chiltq6@fe.edu.vn`)  
+> **Phiên bản tài liệu**: 1.0.0  
+> **Thời gian phát hành dự kiến**: Q3/2026  
 
 ---
 
-## 2. System Architecture & Technology Stack
+## 1. Tóm Tắt Tổng Quan & Tuyên Bố Bài Toán (Executive Summary & Problem Statement)
 
-| Layer | Technology | Rationale |
+### 1.1 Bối Cảnh & Thực Trạng
+Tại Việt Nam, việc gửi thiệp cưới điện tử qua các ứng dụng nhắn tin tức thời (Zalo, Messenger, Telegram) đang dần bổ sung hoặc thay thế thiệp giấy truyền thống. Tuy nhiên, các giải pháp hiện nay phụ thuộc nhiều vào ảnh tĩnh, file PDF hoặc các form web đơn điệu. Các giải pháp này gây ra những thách thức vận hành lớn cho các cặp đôi và gia đình:
+- **Theo dõi RSVP không có cấu trúc**: Phản hồi của khách nằm rải rác trong nhiều tin nhắn chat, khiến việc tổng hợp thủ công dễ sai sót và hỗn loạn.
+- **Không dự toán được số lượng mâm tiệc**: Đặt tiệc tại nhà hàng đòi hỏi số lượng khách chính xác. Việc ước tính cảm tính dẫn đến tốn kém chi phí (trả tiền cho bàn trống) hoặc thiếu hụt cỗ/chỗ ngồi cho khách.
+- **Sơ đồ bàn ăn tĩnh**: Việc xếp chỗ trên bảng tính Excel hoặc sổ tay bị phá vỡ khi khách thay đổi khả năng tham dự vào phút chót.
+- **Thất lạc tiền mừng & Sổ lời chúc**: Phong bì tiền mặt và sổ mừng giấy dễ bị thất lạc, rơi rớt hoặc khó lưu giữ sau đám cưới.
+
+### 1.2 Giải Pháp Đề Xuất (InviteMe)
+**InviteMe** là nền tảng SaaS tập trung, thiết kế ưu tiên thiết bị di động (Mobile-First), chuyển đổi quy trình quản lý khách mời đám cưới thông qua tự động hóa, phân tích thời gian thực, xếp bàn linh hoạt, check-in đón khách tại sảnh và hỗ trợ giao tiếp cá nhân hóa bằng AI.
+
+Các điểm nổi bật của InviteMe bao gồm:
+1. **Trình dựng thiệp cưới web động**: Bộ template tùy chỉnh với album ảnh, dòng thời gian câu chuyện tình yêu, bản đồ vị trí tương tác và liên kết/mã QR cá nhân hóa cho từng khách.
+2. **Động cơ RSVP tương tác**: Liên kết cá nhân chứa token an toàn cho từng khách, hỗ trợ đi kèm (+1), ghi chú ăn uống và tự động đồng bộ về dashboard của cặp đôi.
+3. **Sơ đồ bàn ăn Drag-and-Drop thông minh**: Đồng bộ với RSVP thời gian thực để cảnh báo khách chưa có chỗ hoặc bàn ăn bị quá tải.
+4. **Vận hành ngày cưới tại sảnh**: Quét mã QR tại sảnh tiệc, tra cứu bàn ăn tức thì, quản lý khách vãng lai và sổ mừng cưới điện tử qua VietQR/PayOS.
+5. **Trợ lý nội dung AI**: Trình tạo văn bản thiệp cưới và thư cảm ơn cá nhân hóa dựa trên AI theo các tông giọng trang trọng, thân mật hoặc hài hước.
+
+---
+
+## 2. Kiến Trúc Hệ Thống & Công Nghệ Sử Dụng
+
+| Tầng Hệ Thống | Công Nghệ Sử Dụng | Lý Do Lựa Chọn |
 | :--- | :--- | :--- |
-| **Frontend Web (Hosts & Admins)** | Next.js 14+ (React, TypeScript, TailwindCSS, Dnd-Kit) | Server-side rendering (SSR), fast initial load, rich dynamic UI for drag-and-drop seating. |
-| **Frontend Guest Pages** | Next.js (Mobile-First Web App) | Ultra-fast page render (< 1.5s), responsive, light bundle size for mobile browsers. |
-| **Backend API Service** | Java 21, Spring Boot 3.x | Enterprise-grade stability, robust security model (Spring Security + JWT), RESTful APIs. |
-| **Database** | PostgreSQL 16 | Relational data integrity, JSONB support for dynamic template configurations, full-text search. |
-| **Cache & Realtime State** | Redis 7 | Token caching, session management, real-time WebSocket pub/sub state sync. |
-| **Realtime Communication** | Spring WebSocket (STOMP / SockJS) | Instant live headcount and reception check-in updates across host consoles and staff devices. |
-| **AI Integration** | Google Gemini API (Java SDK / REST) | Natural language wording generation for invitation cards and thank-you notes. |
-| **Payment / Gift Sandbox** | VietQR / PayOS API | Dynamic QR generation for guest digital gift transfers with automatic transaction callback logging. |
-| **DevOps & Hosting** | Docker, GitHub Actions, AWS / Vercel / Railway | Automated CI/CD pipelines, containerized deployment, isolated staging environments. |
+| **Frontend Web Quản Trị** | Next.js 14+ (React, TypeScript, TailwindCSS, Dnd-Kit) | Server-side rendering (SSR), tốc độ tải ban đầu cực nhanh, hỗ trợ kéo thả xếp bàn ăn mượt mà. |
+| **Frontend Web Khách Mời** | Next.js (Mobile-First Web App) | Thời gian tải trang dưới 1.5s trên di động, giao diện phản hồi tốt, bundle nhẹ. |
+| **Backend API Service** | Java 21, Spring Boot 3.x | Chuẩn enterprise, tính ổn định cao, bảo mật Spring Security + JWT mạnh mẽ, RESTful API. |
+| **Cơ Sở Dữ Liệu** | PostgreSQL 16 | Đảm bảo tính toàn vẹn dữ liệu quan hệ, hỗ trợ JSONB lưu cấu hình template động. |
+| **Bộ Nhớ Đệm & Realtime** | Redis 7 | Cache token, quản lý phiên và là Pub/Sub broker cho WebSocket realtime. |
+| **Giao Tiếp Realtime** | Spring WebSocket (STOMP / SockJS) | Đồng bộ số lượng khách và sự kiện check-in tức thì giữa điện thoại lễ tân và dashboard chủ tiệc. |
+| **Tích Hợp AI** | Google Gemini API (Java SDK / REST) | Sinh tự động câu từ thiệp cưới và viết lời cảm ơn cá nhân hóa. |
+| **Cổng Thanh Toán Mừng Cưới** | VietQR / PayOS API | Sinh mã QR động chuyển tiền mừng cưới và nhận callback tự động. |
+| **DevOps & Hosting** | Docker, GitHub Actions, AWS / Vercel | Tự động hóa quy trình CI/CD, đóng gói container isolated staging. |
 
 ---
 
-## 3. User Roles & Permission Matrix
+## 3. Danh Mục Tác Nhân & Phân Quyền Hệ Thống
 
-| Role | Description | Access Rights & Key Capabilities |
+| Tác Nhân (Role) | Mô Tả Vai Trò | Quyền Truy Cập & Năng Lực Cốt Lõi |
 | :--- | :--- | :--- |
-| **Couple (Host)** | Bride & Groom managing their specific wedding event. | Build wedding page, import guests, generate unique links/QRs, manage seating layout, view gift ledger, generate AI thank-you notes. |
-| **Guest** | Invited relative, friend, or colleague. | Access personalized invitation link, submit RSVP, view venue map & schedule, check-in via QR at venue, send digital wishes & gifts. |
-| **Reception Staff** | Venue helper/coordinator on wedding day. | Scan guest QR codes via mobile web scanner, perform table lookup, register walk-in guests, handle check-in overrides. |
-| **Administrator** | System platform operator. | Manage user accounts, subscription plans, template gallery, audit content, view platform-wide analytics. |
-| **AI Assistant** | Autonomous system module. | Generates tailored text suggestions based on user prompts, tone preferences, and relationship contexts. |
+| **Cô dâu & Chú rể (Host)** | Cặp đôi sở hữu và quản lý đám cưới của mình. | Tạo trang thiệp, nhập danh sách khách, sinh link/QR cá nhân hóa, xếp sơ đồ bàn ăn, xem sổ mừng, tạo lời cảm ơn bằng AI. |
+| **Khách mời (Guest)** | Bạn bè, họ hàng, đồng nghiệp được mời. | Mở link thiệp cá nhân hóa, gửi phản hồi RSVP, xem bản đồ/lịch trình, check-in bằng mã QR tại sảnh, mừng tiền VietQR & viết lời chúc. |
+| **Lễ tân sảnh tiệc (Staff)** | Nhân viên hỗ trợ tại nhà hàng ngày cưới. | Quét mã QR Pass Ticket của khách bằng điện thoại, tra cứu số bàn ăn, đăng ký khách vãng lai (walk-in). |
+| **Quản trị viên (Admin)** | Người vận hành nền tảng InviteMe. | Quản lý tài khoản, các gói cước subscription, danh mục mẫu thiệp, kiểm duyệt nội dung và xem báo cáo analytics toàn hệ thống. |
+| **Trợ lý AI (AI Assistant)** | Module hệ thống tự động. | Tự động sinh văn bản thiệp cưới và lời cảm ơn cá nhân hóa dựa trên văn phong và mối quan hệ. |
 
 ---
 
-## 4. Detailed Functional Requirements
+## 4. Yêu Cầu Chức Năng Chi Tiết (Detailed Functional Requirements)
 
-### 4.1 Module 1: Wedding Invitation Builder & Customization
-- **FR-1.1**: The Couple can choose from a gallery of pre-designed wedding web templates (Classic, Modern, Minimalist, Rustic).
-- **FR-1.2**: The Couple can edit template components: Hero banner, Bride & Groom bio, Love Story timeline, Event Schedule, Image Gallery, and Map Location.
-- **FR-1.3**: The system must generate a publicly accessible, responsive web page for each published wedding event.
+### 4.1 Phân Hệ 1: Thiết Kế & Tùy Biến Thiệp Cưới
+- **YCCN-1.1**: Host có thể chọn từ thư viện mẫu thiệp cưới web (Cổ điển, Hiện đại, Tối giản, Phá cách).
+- **YCCN-1.2**: Host có thể chỉnh sửa các thành phần: Banner Hero, Bio Dâu Rể, Dòng thời gian Love Story, Lịch trình tiệc, Album ảnh và Bản đồ vị trí.
+- **YCCN-1.3**: Hệ thống sinh trang web phản hồi công khai cho từng đám cưới đã xuất bản.
 
-### 4.2 Module 2: Guest Management & Tokenized Link Engine
-- **FR-2.1**: The Couple can bulk import guest lists via Excel/CSV (Full Name, Phone, Email, Category: Groom's family, Bride's family, Friends, Colleagues).
-- **FR-2.2**: The system generates a unique, cryptographically secure tokenized link and QR code for each guest (e.g., `https://inviteme.app/e/wedding-2026?token=a8f9c1...`).
-- **FR-2.3**: Personalized guest links auto-populate the guest's name and allowed companion limit upon opening.
+### 4.2 Phân Hệ 2: Quản Lý Khách Mời & Động Cơ Link Tokenized
+- **YCCN-2.1**: Host có thể nhập danh sách khách mời từ file Excel/CSV (Họ tên, SĐT, Email, Nhóm khách).
+- **YCCN-2.2**: Hệ thống tự động sinh đường dẫn cá nhân hóa chứa token bảo mật SHA-256 và mã QR riêng cho từng khách.
+- **YCCN-2.3**: Khi mở link cá nhân, hệ thống tự động hiển thị đúng tên khách và giới hạn người đi kèm (+1).
 
-### 4.3 Module 3: RSVP Engine & Headcount Dashboard
-- **FR-3.1**: Guests can submit attendance status (Attending / Not Attending / Undecided), number of accompanying companions (+1s), and dietary restrictions/allergies.
-- **FR-3.2**: The Couple can track real-time RSVP responses with automatic breakdown by guest group, attendance stats, and headcount totals.
-- **FR-3.3**: Automatic SMS/Zalo/Email reminder notifications for guests who haven't RSVPed by the host-specified deadline.
+### 4.3 Phân Hệ 3: Động Cơ RSVP & Dashboard Thống Kê Realtime
+- **YCCN-3.1**: Khách mời có thể xác nhận khả năng tham dự (Tham dự / Không tham dự / Chưa rõ), số người đi kèm và ghi chú ăn uống.
+- **YCCN-3.2**: Host theo dõi phản hồi RSVP thời gian thực với biểu đồ thống kê theo nhóm khách và tổng số mâm tiệc.
+- **YCCN-3.3**: Tự động gửi thông báo nhắc nhở qua Zalo/SMS/Email cho những khách chưa RSVP khi gần tới hạn chót.
 
-### 4.4 Module 4: Drag-and-Drop Seating Chart Builder
-- **FR-4.1**: The Couple can define venue layout geometry: tables (round, rectangular), capacity per table, stage location, and table names.
-- **FR-4.2**: Interactive drag-and-drop interface syncing guest lists directly with table seats.
-- **FR-4.3**: System alerts for table over-capacity, unassigned confirmed guests, or mismatched dietary requirement tables.
+### 4.4 Phân Hệ 4: Trình Dựng Sơ Đồ Bàn Ăn Kéo Thả (Drag-and-Drop)
+- **YCCN-4.1**: Host có thể thiết lập mặt bằng sảnh tiệc: loại bàn (bàn tròn, bàn dài), sức chứa từng bàn, vị trí sân khấu và tên bàn.
+- **YCCN-4.2**: Giao diện kéo thả trực quan đồng bộ trực tiếp danh sách khách đã RSVP vào từng ghế ăn.
+- **YCCN-4.3**: Hệ thống cảnh báo tự động khi bàn bị quá tải ghế hoặc có khách dị ứng món ăn.
 
-### 4.5 Module 5: Day-Of Venue Operations (QR Check-In & Digital Gift Book)
-- **FR-5.1**: Guests receive a digital Pass Ticket with a QR code after confirming RSVP.
-- **FR-5.2**: Reception Staff can scan guest QR codes using smartphone cameras to instantly complete check-in and display assigned table number.
-- **FR-5.3**: Digital Gift Book module allowing guests to scan VietQR/PayOS QR code, write congratulations wishes, and record gift money directly into a private host ledger.
-- **FR-5.4**: Walk-in guest registration for uninvited or last-minute attendees at the venue entrance.
+### 4.5 Phân Hệ 5: Vận Hành Đón Khách Tại Sảnh & Sổ Mừng Điện Tử
+- **YCCN-5.1**: Khách nhận được vé QR Pass Ticket điện tử sau khi xác nhận tham dự.
+- **YCCN-5.2**: Lễ tân quét mã QR của khách bằng camera smartphone để hoàn tất check-in tức thì và hiển thị số bàn ăn.
+- **YCCN-5.3**: Module sổ mừng cưới điện tử cho phép khách quét mã VietQR/PayOS chuyển tiền mừng và viết lời chúc vào sổ mừng riêng của Host.
+- **YCCN-5.4**: Tiếp nhận và xếp chỗ nhanh cho khách vãng lai hoặc khách phát sinh tại sảnh tiệc.
 
-### 4.6 Module 6: AI Content Assistant (LLM Integration)
-- **FR-6.1**: Wording Assistant generates custom invitation text based on selected tone (Formal Vietnamese, Intimate/Warm, Funny/Playful, Traditional).
-- **FR-6.2**: Personalized Thank-You Generator automatically crafts individual thank-you messages post-wedding based on attendance and gift status.
-
----
-
-## 5. Non-Functional Requirements (NFRs)
-
-### 5.1 Performance & Scalability
-- **NFR-1**: Invitation web pages must load in `< 1.5 seconds` on mobile 3G/4G networks.
-- **NFR-2**: The backend service must support up to `500 concurrent active users` during peak wedding check-in hours without degradation.
-- **NFR-3**: Realtime WebSocket check-in latency must remain `< 300ms` between staff scanner and central dashboard.
-
-### 5.2 Security & Data Privacy
-- **NFR-4**: All HTTP communication must strictly enforce TLS 1.3 encryption (HTTPS).
-- **NFR-5**: Guest invitation tokens must be unguessable (256-bit entropy SHA-256 tokens) to prevent unauthorized profile browsing.
-- **NFR-6**: Financial data in the Gift Book sandbox must be isolated; actual money transfers occur directly between guest banking app and host account via VietQR standard payload.
-
-### 5.3 Reliability & Availability
-- **NFR-7**: System target availability is `99.5% uptime`.
-- **NFR-8**: Daily automated PostgreSQL logical backups with 30-day point-in-time recovery (PITR).
+### 4.6 Phân Hệ 6: Trợ Lý Nội Dung AI (Tích Hợp LLM)
+- **YCCN-6.1**: Trợ lý văn bản sinh câu từ thiệp cưới dựa trên tông giọng chọn trước (Trang trọng, Ấm áp, Hài hước, Truyền thống).
+- **YCCN-6.2**: Trình tạo thư cảm ơn cá nhân hóa sau đám cưới dựa trên trạng thái tham dự và quà mừng của từng khách.
 
 ---
 
-## 6. Verification & Test Plan
+## 5. Yêu Cầu Phi Chức Năng (Non-Functional Requirements)
 
-1. **Unit & Integration Testing**: Spring Boot JUnit 5 + Mockito tests covering API endpoints, token verification, and seating capacity validation.
-2. **E2E Automation**: Playwright tests covering Guest RSVP submission flow, Host template creation, and Receptionist QR check-in flow.
-3. **Live Defense Demonstration Flow**: Interactive live demo during Capstone defense where judges scan real QR codes, trigger WebSocket updates, and test AI thank-you note generation.
+### 5.1 Hiệu Năng & Khả Năng Mở Rộng
+- **NFR-1**: Trang thiệp cưới phải tải dưới `1.5 giây` trên mạng di động 3G/4G.
+- **NFR-2**: Backend phải chịu tải tới `500 concurrent users` trong giờ cao điểm check-in sảnh tiệc mà không làm giảm hiệu năng.
+- **NFR-3**: Độ trễ truyền tin nhắn WebSocket check-in từ điện thoại lễ tân về dashboard chủ tiệc `< 300ms`.
+
+### 5.2 Bảo Mật & Quyền Riêng Tư
+- **NFR-4**: Toàn bộ giao tiếp HTTP phải thực thi mã hóa TLS 1.3 (HTTPS).
+- **NFR-5**: Token thiệp cưới phải không thể đoán mò (chuỗi SHA-256 entropy 256-bit) để ngăn chặn truy cập trái phép.
+- **NFR-6**: Dữ liệu tài chính sổ mừng trong môi trường Sandbox phải phân lập hoàn toàn; giao dịch thực tế diễn ra trực tiếp từ app ngân hàng của khách tới tài khoản Host qua VietQR.
+
+### 5.3 Độ Tin Cậy & Tính Sẵn Sàng
+- **NFR-7**: Mục tiêu độ sẵn sàng hệ thống là `99.5% uptime`.
+- **NFR-8**: Tự động sao lưu cơ sở dữ liệu PostgreSQL hàng ngày với thời gian khôi phục Point-in-time recovery (PITR 30 ngày).

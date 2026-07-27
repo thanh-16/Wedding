@@ -1,46 +1,46 @@
-# InviteMe – System Architecture & UML Diagrams
+# InviteMe – Kiến Trúc Hệ Thống & Biểu Đồ UML (System Architecture & Diagrams)
 
-This document contains full visual models and technical diagrams for the **InviteMe** Digital Wedding Invitation and Guest Management Platform, designed following the `diagram-generator` standards.
+Tài liệu này chứa toàn bộ các biểu đồ trực quan và sơ đồ kỹ thuật cho nền tảng **InviteMe (Thiệp cưới điện tử & Quản lý khách mời)**, được thiết kế chuẩn mực theo tiêu chuẩn Mermaid.
 
 ---
 
-## 1. Overall System Architecture Diagram
+## 1. Sơ Đồ Kiến Trúc Hệ Thống Tổng Quan (Overall System Architecture)
 
-The high-level container architecture illustrates the separation between Client Web Applications, Next.js Frontend Servers, Spring Boot REST API Core, PostgreSQL, Redis, and External Integrations (Gemini AI, VietQR, WebSockets).
+Sơ đồ thể hiện sự phân tách giữa ứng dụng Client Web/Mobile, Server Next.js Frontend, Spring Boot REST API Core, PostgreSQL, Redis và các dịch vụ tích hợp bên ngoài (Gemini AI, VietQR, WebSocket).
 
 ```mermaid
 flowchart TB
-    subgraph Clients["Client Tier (Web & Mobile)"]
-        GuestApp["Guest Mobile Browser\n(Responsive Next.js RSVP Page)"]
-        HostConsole["Couple Dashboard Console\n(Next.js + Dnd-Kit Seating)"]
-        StaffScanner["Reception Staff App\n(PWA QR Code Scanner)"]
-        AdminPortal["Platform Admin Portal\n(Next.js Management)"]
+    subgraph Clients["Tầng Client (Web & Mobile App)"]
+        GuestApp["Trình duyệt Mobile Khách Mời\n(Trang thiệp RSVP Next.js Phản hồi)"]
+        HostConsole["Console Quản Trị Cặp Đôi\n(Next.js + Dnd-Kit Xếp Bàn)"]
+        StaffScanner["App Lễ Tân Sảnh Tiệc\n(PWA Quét Mã QR Smartphone)"]
+        AdminPortal["Portal Quản Trị Hệ Thống\n(Next.js Admin Management)"]
     end
 
-    subgraph CDN_Gateway["Edge Gateway & Network Tier"]
+    subgraph CDN_Gateway["Tầng Mạng & Edge Gateway"]
         VercelEdge["Vercel CDN / Edge Network"]
         NginxGateway["Nginx Reverse Proxy / Load Balancer\n(Rate Limiting & SSL Termination)"]
     end
 
-    subgraph ApplicationTier["Backend Application Tier (Spring Boot 3.x)"]
+    subgraph ApplicationTier["Tầng Backend Application (Spring Boot 3.x Core)"]
         AuthService["Auth & Token Service\n(Spring Security + JWT / Tokenized Links)"]
-        InvitationService["Invitation & Template Service\n(Template Engine & Customization)"]
-        RSVPService["RSVP & Headcount Engine\n(Attendance & Companions Sync)"]
-        SeatingService["Seating Manager Service\n(Table Grid & Assignment Logic)"]
-        CheckInService["Day-Of Check-In Service\n(QR Scanner & WebSocket Publisher)"]
+        InvitationService["Invitation & Template Service\n(Quản lý Mẫu Thiệp & Customization)"]
+        RSVPService["RSVP & Headcount Engine\n(Đồng bộ Phản hồi & Người đi kèm)"]
+        SeatingService["Seating Manager Service\n(Logic Sơ đồ & Gán Ghế Bàn Ăn)"]
+        CheckInService["Day-Of Check-In Service\n(Quét QR & WebSocket Publisher)"]
         AIService["AI Wording Assistant Service\n(Gemini API Prompt Adapter)"]
         GiftService["Gift Book Service\n(VietQR Dynamic Payload Generator)"]
     end
 
-    subgraph DataStorage["Data & State Tier"]
-        PostgresDB[("PostgreSQL 16\nPrimary Relational Database")]
-        RedisCache[("Redis Cache & Pub/Sub\nSession & Realtime Broker")]
+    subgraph DataStorage["Tầng Dữ Liệu & Bộ Nhớ Đệm"]
+        PostgresDB[("PostgreSQL 16\nCơ Sở Dữ Liệu Quan Hệ Chính")]
+        RedisCache[("Redis Cache & Pub/Sub\nSession & Broker Realtime")]
     end
 
-    subgraph ExternalServices["Third-Party Integrations"]
-        GeminiAPI["Google Gemini LLM API\n(Text Wording Engine)"]
-        VietQRApi["VietQR / PayOS Banking API\n(Sandbox Payment Callback)"]
-        S3Storage["AWS S3 / Cloudinary\n(Photo Gallery Asset Storage)"]
+    subgraph ExternalServices["Dịch Vụ Tích Hợp Bên Ngoài"]
+        GeminiAPI["Google Gemini LLM API\n(Trợ Lý Sinh Văn Bản AI)"]
+        VietQRApi["VietQR / PayOS Banking API\n(Cổng Quét Tiền Mừng Sandbox)"]
+        S3Storage["AWS S3 / Cloudinary\n(Lưu Trữ Album Ảnh Thiệp)"]
     end
 
     GuestApp --> VercelEdge
@@ -75,42 +75,42 @@ flowchart TB
 
 ---
 
-## 2. System Use Case Diagram
+## 2. Sơ Đồ Tổng Quan Use Case Hệ Thống (System Use Case Diagram)
 
-The Use Case Diagram defines interactions between key system actors (**Couple Host**, **Guest**, **Reception Staff**, **Administrator**, **AI Assistant**) and core system boundaries.
+Sơ đồ Use Case định nghĩa mối tương tác giữa các Tác nhân (**Couple Host**, **Wedding Guest**, **Reception Staff**, **Administrator**, **AI Assistant**) và ranh giới phân hệ chức năng.
 
 ```mermaid
 flowchart LR
-    subgraph Actors
-        Host["Couple (Host)"]
-        Guest["Wedding Guest"]
-        Staff["Reception Staff"]
-        Admin["Platform Admin"]
-        AI["AI Assistant (System)"]
+    subgraph Actors["Tác Nhân Hệ Thống"]
+        Host["Cô Dâu & Chú Rể (Host)"]
+        Guest["Khách Mời (Guest)"]
+        Staff["Lễ Tân Sảnh Tiệc (Staff)"]
+        Admin["Quản Trị Viên (Admin)"]
+        AI["Trợ Lý AI (Gemini)"]
     end
 
-    subgraph InviteMe_System["InviteMe Platform Boundaries"]
-        UC1["Create & Edit Wedding Page"]
-        UC2["Import & Manage Guest List"]
-        UC3["Generate Tokenized Guest Links/QRs"]
-        UC4["View Live RSVP & Headcount Dashboard"]
-        UC5["Arrange Drag-and-Drop Seating Chart"]
-        UC6["View Gift Ledger & Export Data"]
+    subgraph InviteMe_System["Ranh Giới Hệ Thống InviteMe"]
+        UC1["Tùy Biến Thiệp Cưới"]
+        UC2["Quản Lý Danh Sách Khách"]
+        UC3["Sinh Link Token & Mã QR"]
+        UC4["Theo Dõi Dashboard RSVP"]
+        UC5["Xếp Bàn Kéo Thả"]
+        UC6["Quản Lý Sổ Mừng Cưới"]
 
-        UC7["Open Personal Invitation"]
-        UC8["Submit RSVP & Companion Details"]
-        UC9["Send Gift Money via VietQR"]
-        UC10["Write Digital Wish Note"]
+        UC7["Mở Thiệp Cá Nhân Hóa"]
+        UC8["Xác Nhận RSVP & Đi Kèm"]
+        UC9["Gửi Tiền Mừng VietQR"]
+        UC10["Viết Lời Chúc Điện Tử"]
 
-        UC11["Scan Guest QR Code at Entry"]
-        UC12["Lookup Assigned Table Number"]
-        UC13["Register Walk-in Guest"]
+        UC11["Quét Mã QR Check-in"]
+        UC12["Tra Cứu Số Bàn Ăn"]
+        UC13["Xếp Khách Vãng Lai"]
 
-        UC14["Draft Invitation Wording"]
-        UC15["Generate AI Thank-You Message"]
+        UC14["Soạn Câu Từ Thiệp AI"]
+        UC15["Viết Thư Cảm Ơn AI"]
 
-        UC16["Manage System Templates & Users"]
-        UC17["Monitor System Health & Analytics"]
+        UC16["Quản Lý Mẫu Thiệp & User"]
+        UC17["Giám Sát Báo Cáo System"]
     end
 
     Host --> UC1
@@ -131,8 +131,8 @@ flowchart LR
 
     AI --> UC14
     AI --> UC15
-    Host -. "Uses" .-> UC14
-    Host -. "Uses" .-> UC15
+    Host -. "Sử dụng" .-> UC14
+    Host -. "Sử dụng" .-> UC15
 
     Admin --> UC16
     Admin --> UC17
@@ -140,89 +140,89 @@ flowchart LR
 
 ---
 
-## 3. Sequence Diagram 1: Tokenized Guest Invitation & RSVP Flow
+## 3. Biểu Đồ Trình Tự 1: Quyết Định RSVP & Xác Thực Tokenized Link (Sequence Diagram)
 
-This sequence details how a guest accesses a personalized invitation link, verifies token authenticity, submits RSVP data, and triggers an immediate update on the couple's dashboard.
+Trình tự thể hiện quá trình khách mời click vào liên kết cá nhân hóa, xác thực mã Token an toàn, submit dữ liệu RSVP và tự động phát tín hiệu WebSocket cập nhật tức thì lên Dashboard chủ tiệc.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Guest as Wedding Guest
-    participant Frontend as Next.js Guest Web
+    actor Guest as Khách Mời Đám Cưới
+    participant Frontend as Next.js Web Khách
     participant Gateway as Nginx Gateway
     participant Backend as Spring Boot API
     participant TokenSvc as Token Engine
     participant Cache as Redis Cache
     participant DB as PostgreSQL DB
-    participant HostUI as Host Live Dashboard
+    participant HostUI as Live Dashboard Chủ Tiệc
 
-    Guest->>Frontend: Click personalized link / Scan QR\n(?token=sha256_token_xyz)
+    Guest->>Frontend: Click link cá nhân hóa / Quét QR\n(?token=sha256_token_xyz)
     Frontend->>Gateway: GET /api/v1/invitations/view?token=sha256_token_xyz
-    Gateway->>Backend: Forward Request
-    Backend->>TokenSvc: Validate Token Entropy & Expiration
-    TokenSvc->>Cache: Check cached guest session (token)
-    alt Cache Miss
-        TokenSvc->>DB: Query Guest by Token UUID
-        DB-->>TokenSvc: Return Guest Record & Event Metadata
-        TokenSvc->>Cache: Cache Guest Metadata (TTL 1 hour)
+    Gateway->>Backend: Chuyển tiếp Request
+    Backend->>TokenSvc: Xác thực độ an toàn Token & Hạn chót
+    TokenSvc->>Cache: Kiểm tra session khách trong Cache
+    alt Cache Miss (Chưa có trong Cache)
+        TokenSvc->>DB: Truy vấn khách theo Token UUID
+        DB-->>TokenSvc: Trả về thông tin khách & metadata tiệc
+        TokenSvc->>Cache: Cache dữ liệu khách (TTL 1 giờ)
     end
-    TokenSvc-->>Backend: Validated Guest Context (Name, MaxCompanions)
-    Backend-->>Frontend: 200 OK + Customized Invitation Details
+    TokenSvc-->>Backend: Đã xác thực khách (Tên, Số người đi kèm tối đa)
+    Backend-->>Frontend: 200 OK + Chi tiết thiệp cá nhân hóa
 
-    Guest->>Frontend: Fill RSVP Form (Attending=YES, +1 Companion, Note="No seafood")
+    Guest->>Frontend: Điền RSVP (Tham dự=CÓ, +1 Người đi kèm, Note="Ăn chay")
     Frontend->>Backend: POST /api/v1/rsvp/submit
-    Backend->>DB: Save RSVP Status & Companion Count
-    Backend->>Cache: Update Realtime Event Stats Counter
-    Backend->>HostUI: WebSocket Broadcast (EVENT_RSVP_UPDATED)
-    Backend-->>Frontend: 200 OK + Confirmation Ticket & Check-in QR Code
-    Frontend-->>Guest: Render Digital Ticket with QR & Table Assignment Status
+    Backend->>DB: Lưu trạng thái RSVP & Số người đi kèm
+    Backend->>Cache: Cập nhật biến đếm thống kê tiệc
+    Backend->>HostUI: Bắn WebSocket (EVENT_RSVP_UPDATED)
+    Backend-->>Frontend: 200 OK + Vé QR Pass Ticket Check-in
+    Frontend-->>Guest: Hiển thị vé QR Pass Ticket & Tên bàn ăn
 ```
 
 ---
 
-## 4. Sequence Diagram 2: Day-Of Venue QR Check-In & Realtime Sync Flow
+## 4. Biểu Đồ Trình Tự 2: Quét Mã QR Check-in Đón Khách Tại Sảnh Tiệc (Sequence Diagram)
 
-This sequence illustrates the check-in process when a guest arrives at the wedding venue, scanned by reception staff, and immediately updated across all connected devices via WebSockets.
+Trình tự minh họa quy trình đón khách ngày cưới tại sảnh nhà hàng, nhân viên lễ tân quét QR và hệ thống phát dữ liệu realtime đồng bộ tức thì lên tất cả màn hình thiết bị qua WebSocket.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Guest as Arriving Guest
-    actor Staff as Reception Staff
-    participant ScannerApp as Staff Mobile PWA
+    actor Guest as Khách Tới Sảnh Tiệc
+    actor Staff as Nhân Viên Lễ Tân
+    participant ScannerApp as App Scanner PWA
     participant Backend as Spring Boot API
     participant WebSocket as SockJS / STOMP Broker
     participant DB as PostgreSQL DB
-    participant Dashboard as Couple Host Dashboard
+    participant Dashboard as Dashboard Cặp Đôi
 
-    Guest->>Staff: Present Digital Pass QR Code
-    Staff->>ScannerApp: Scan QR Code with Camera
+    Guest->>Staff: Xuất trình vé QR Pass Ticket
+    Staff->>ScannerApp: Đưa camera quét mã QR
     ScannerApp->>Backend: POST /api/v1/checkin/scan { qrData: "TICKET-9921-X" }
-    Backend->>DB: Fetch Guest & Seating Details by Ticket ID
+    Backend->>DB: Truy vấn thông tin khách & bàn ăn theo Ticket ID
     
-    alt Guest Found & RSVP Confirmed
+    alt Khách hợp lệ & Đã RSVP
         Backend->>DB: UPDATE guest_checkin SET status='CHECKED_IN', checkin_time=NOW()
-        DB-->>Backend: Check-in Success Record
-        Backend->>WebSocket: Publish message to topic /topic/event/{id}/checkin
-        WebSocket-->>Dashboard: Realtime push (Guest Checked In, Table #5)
-        WebSocket-->>ScannerApp: Check-in OK + Display Table Name: "Bàn 5 - Bạn Cấp 3"
-        ScannerApp-->>Staff: Display Green Confirmation Screen
-        Staff-->>Guest: Welcome Guest & Direct to Table #5
-    else Unregistered / Walk-in Guest
-        Backend-->>ScannerApp: 404 Guest Not Found / Unassigned
-        ScannerApp-->>Staff: Display Walk-in Prompt
-        Staff->>ScannerApp: Enter Walk-in Name & Assign Quick Seat
+        DB-->>Backend: Bản ghi Check-in thành công
+        Backend->>WebSocket: Bắn message vào topic /topic/event/{id}/checkin
+        WebSocket-->>Dashboard: Realtime Push (Khách vừa tới sảnh, Bàn 5)
+        WebSocket-->>ScannerApp: Check-in thành công + Hiển thị: "Bàn 5 - Bạn Cấp 3"
+        ScannerApp-->>Staff: Màn hình xanh lá cây xác nhận
+        Staff-->>Guest: Chào mừng khách & Hướng dẫn di chuyển tới Bàn 5
+    else Khách vãng lai / Chưa có tên trong sơ đồ
+        Backend-->>ScannerApp: 404 Khách chưa gán bàn / Khách vãng lai
+        ScannerApp-->>Staff: Hiển thị form thêm khách vãng lai
+        Staff->>ScannerApp: Nhập Họ tên khách vãng lai & Chọn bàn trống
         ScannerApp->>Backend: POST /api/v1/checkin/walkin
-        Backend->>DB: Create Walk-in Guest Record
-        Backend->>WebSocket: Broadcast Walk-in Event
+        Backend->>DB: Tạo bản ghi khách vãng lai mới
+        Backend->>WebSocket: Phát sự kiện khách vãng lai tới Dashboard
     end
 ```
 
 ---
 
-## 5. Entity Relationship Diagram (ERD)
+## 5. Sơ Đồ Thực Thể Quan Hệ Cơ Sở Dữ Liệu (ERD - Entity Relationship Diagram)
 
-Database Schema designed for PostgreSQL with primary keys, foreign keys, enums, and dynamic JSON document storage.
+Cấu trúc Schema cơ sở dữ liệu PostgreSQL được thiết kế tối ưu hóa quan hệ khóa chính, khóa ngoại, kiểu dữ liệu enum và tài liệu JSONB động.
 
 ```mermaid
 erDiagram
@@ -243,8 +243,8 @@ erDiagram
         uuid id PK
         uuid host_id FK
         varchar event_title
-        date groom_name
-        date bride_name
+        varchar groom_name
+        varchar bride_name
         timestamp wedding_date
         varchar venue_address
         timestamp created_at
@@ -303,23 +303,23 @@ erDiagram
 
 ---
 
-## 6. State Machine Diagram: Guest RSVP & Check-in Lifecycle
+## 6. Biểu Đồ Trạng Thái: Vòng Đời RSVP & Check-in Khách Mời (State Machine Diagram)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Invited: Host imports guest list & generates token link
+    [*] --> DaMoi: Chủ tiệc nhập danh sách & sinh link token
     
-    Invited --> RSVP_Attending: Guest submits RSVP (YES)
-    Invited --> RSVP_Declined: Guest submits RSVP (NO)
-    Invited --> Pending: Deadline approaches without response
+    DaMoi --> RSVP_ThamDu: Khách xác nhận RSVP (CÓ)
+    DaMoi --> RSVP_TuChoi: Khách xác nhận RSVP (KHÔNG)
+    DaMoi --> ChoPhanHoi: Gần tới hạn chót chưa phản hồi
 
-    Pending --> RSVP_Attending: Manual update / Follow-up RSVP
-    Pending --> RSVP_Declined: Host marks declined
+    ChoPhanHoi --> RSVP_ThamDu: Cập nhật thủ công / Nhắc nhở
+    ChoPhanHoi --> RSVP_TuChoi: Đánh dấu không tham dự
 
-    RSVP_Attending --> Seated: Host assigns guest to table
-    Seated --> CheckedIn: Reception staff scans QR code on wedding day
+    RSVP_ThamDu --> DaXepBan: Chủ tiệc kéo thả xếp vị trí bàn ăn
+    DaXepBan --> DaCheckIn: Lễ tân quét mã QR tại sảnh tiệc ngày cưới
     
-    RSVP_Declined --> [*]
-    CheckedIn --> Completed: Event finishes, AI thank-you note sent
-    Completed --> [*]
+    RSVP_TuChoi --> [*]
+    DaCheckIn --> HoanTat: Kết thúc tiệc cưới, AI gửi thư cảm ơn
+    HoanTat --> [*]
 ```
